@@ -22,7 +22,7 @@ resources:
     description: Backing OCI image
     auto-fetch: true
     # When switching to the rock image, also restore the rock settings above and in src/charm.py.
-    upstream-source: ghcr.io/kubeflow/dashboard/poddefaults-webhook:v2.0.1
+    upstream-source: docker.io/charmedkubeflow/admission-webhook:2.0.1-0d3c8fd-20261201051644
 provides:
   pod-defaults:
     interface: pod-defaults
