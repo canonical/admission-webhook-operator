@@ -34,9 +34,7 @@ CRD_RESOURCE_FILES = [
     "src/templates/crds.yaml.j2",
 ]
 
-# Rock certificate directory: uncomment this line and comment out the /tmp setting.
-# CONTAINER_CERTS_DEST = Path("/etc/webhook/certs")
-CONTAINER_CERTS_DEST = Path("/tmp/admission-webhook-certs")
+CONTAINER_CERTS_DEST = Path("/etc/webhook/certs")
 CONTAINER_CERT_PATH = CONTAINER_CERTS_DEST / "cert.pem"
 CONTAINER_KEY_PATH = CONTAINER_CERTS_DEST / "key.pem"
 
@@ -58,12 +56,7 @@ class AdmissionWebhookCharm(CharmBase):
         self._container = self.unit.get_container(self._container_name)
         self._port = self.model.config["port"]
         self._lightkube_field_manager = "lightkube"
-        # Rock command: uncomment this line and comment out the command with flags.
-        # self._exec_command = "/webhook"
-        self._exec_command = (
-            f"/webhook --tlsCertFile={CONTAINER_CERT_PATH} "
-            f"--tlsKeyFile={CONTAINER_KEY_PATH} --webhookPort={self._port}"
-        )
+        self._exec_command = "/webhook"
         self._namespace = self.model.name
         self._name = self.model.app.name
         self._service_name = self._name
