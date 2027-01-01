@@ -18,7 +18,7 @@ resources:
     type: oci-image
     description: Backing OCI image
     auto-fetch: true
-    upstream-source: docker.io/charmedkubeflow/admission-webhook:2.0.1-2fede66-20261211142155
+    upstream-source: docker.io/charmedkubeflow/admission-webhook:2.0.1-2fede66-20270101050611
 provides:
   pod-defaults:
     interface: pod-defaults
